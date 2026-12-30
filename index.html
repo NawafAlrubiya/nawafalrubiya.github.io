@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>نواف الربيّع | مشاريع هندسية</title>
+<title>نواف الربيّع | Nawaf Alrubayyi</title>
+<meta name="description" content="موقع نواف بن فهد الربيّع (Nawaf Alrubayyi)، طالب هندسة في جامعة الملك سعود: المشاريع والشهادات.">
 <meta name="claude:search" content="موقع شخصي رسمي لطالب هندسة يعرض نبذة عنه ومشاريعه الهندسية ومراحلها وشهاداته ورابط التواصل معه.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -30,30 +31,48 @@ header::after{content:"";position:absolute;left:-50%;bottom:-170px;width:200%;he
 .in{animation:in .8s ease both}
 @keyframes in{from{opacity:0;transform:translateY(40px)}}
 @media(prefers-reduced-motion:reduce){header,header::after,.in{animation:none}}
+article img{display:block;width:100%;max-width:320px;margin:12px auto 0;border-radius:6px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:center;gap:20px;padding:10px;background:var(--card)}
+nav a,article p a{text-decoration:none}
+h2{scroll-margin-top:56px}
+h3{font-size:1rem;margin:16px 0 4px}
+main{max-width:860px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid article{margin:0}
+article img{height:200px;object-fit:cover;object-position:top}
 </style>
 </head>
 <body>
 <header>
 <h1>نواف بن فهد الربيّع</h1>
 <p>طالب هندسة في جامعة الملك سعود | مسار الهندسة الكيميائية</p>
-<p dir="ltr">Nawaf Alrubiya · Engineering Student, King Saud University</p>
+<p dir="ltr">Nawaf Alrubayyi · Engineering Student, King Saud University</p>
 </header>
+<nav><a href="#about">نبذة</a><a href="#projects">المشاريع</a><a href="#certs">الشهادات</a><a href="#contact">التواصل</a></nav>
 <main>
-<h2>نبذة</h2>
+<h2 id="about">نبذة</h2>
 <p>مهتم بالابتكار واستخدام التقنية، وبتحويل المشكلات في المجال الدفاعي والهندسي إلى أفكار قابلة للدراسة والتطوير.</p>
-<h2>المشاريع</h2>
-<article><span class="t">تصميم مفاهيمي</span><h3>SFE | عين الصقر السعودي</h3><p>منصة مقترحة لاختبار صمود أنظمة الرادار والملاحة ضد التشويش والخداع في بيئة مغلقة. مؤشرات الأداء مستهدفة ولم تُختبر بعد.</p></article>
-<article><span class="t">عرض تصوري</span><h3>شبكة كشف واعتراض متعددة الطبقات</h3><p>تصور لمنظومة من ثلاث طبقات: متحركة، وأرضية ثابتة، وفضائية.</p></article>
+<h2 id="projects">المشاريع</h2>
+<div class="grid">
+<article><span class="t">تصميم مفاهيمي</span><h3>SFE | عين الصقر السعودي</h3><p>منصة مقترحة لاختبار صمود أنظمة الرادار والملاحة ضد التشويش والخداع في بيئة مغلقة. مؤشرات الأداء مستهدفة ولم تُختبر بعد.</p><a href="poster-sfe.jpg" target="_blank" rel="noopener"><img src="poster-sfe.jpg" alt="بوستر SFE" loading="lazy"></a><p><a href="simulator.html" target="_blank" rel="noopener">جرّب محاكي SFE</a></p></article>
+<article><span class="t">عرض تصوري</span><h3>شبكة كشف واعتراض متعددة الطبقات</h3><p>تصور لمنظومة من ثلاث طبقات: متحركة، وأرضية ثابتة، وفضائية.</p><a href="slide-network.jpg" target="_blank" rel="noopener"><img src="slide-network.jpg" alt="شبكة الكشف" loading="lazy"></a></article>
 <article><span class="t">قيد العمل</span><h3>الإخلاء الطبي الجوي (MEDEVAC)</h3><p>دراسة التحديات الهندسية للإخلاء الطبي الجوي باستخدام المحاكاة.</p></article>
-<article><span class="t">مشروع فريق · مقرر GE106</span><h3>كرسي صلاة قابل للطي</h3><p>تصميم مع المجموعة الثانية لكرسي مدمج يُطوى على الجدار ليخدم كبار السن دون إعاقة الصف الخلفي.</p></article>
-<p><a id="sim" href="simulator.html" target="_blank" rel="noopener">جرّب محاكي SFE</a></p>
-<h2>الشهادات</h2>
-<ul>
-<li>سطر / طويق: Python و SQL و Power BI وتحليل البيانات والأمن السيبراني و Linux</li>
-<li>سدايا: أساسيات الذكاء الاصطناعي ومفاهيمه وتطبيقاته المتقدمة</li>
-<li>دروب: الرسم الهندسي، وإدارة المشاريع (مقدمة PMP)</li>
-</ul>
-<h2>التواصل</h2>
+<article><span class="t">مشروع فريق · مقرر GE106</span><h3>كرسي صلاة قابل للطي</h3><p>تصميم مع المجموعة الثانية لكرسي مدمج يُطوى على الجدار ليخدم كبار السن دون إعاقة الصف الخلفي.</p><a href="poster-chair.jpg" target="_blank" rel="noopener"><img src="poster-chair.jpg" alt="كرسي الصلاة" loading="lazy"></a></article>
+<article><span class="t">تصور مقترح</span><h3>قطرة</h3><p>وحدة معالجة وتدوير ماء مغاسل السيارات بتحكم ذكي.</p><a href="poster-qatra.jpg" target="_blank" rel="noopener"><img src="poster-qatra.jpg" alt="بوستر قطرة" loading="lazy"></a></article>
+<article><span class="t">نموذج أول</span><h3>كم نثق؟</h3><p>عرض درجة الثقة بالأهداف الجوية لصاحب القرار، ببيانات محاكاة.</p><a href="poster-trust.jpg" target="_blank" rel="noopener"><img src="poster-trust.jpg" alt="بوستر كم نثق؟" loading="lazy"></a></article>
+</div>
+<h2 id="certs">الشهادات</h2>
+<h3>الذكاء الاصطناعي (سدايا)</h3>
+<ul><li>مبادئ الذكاء الاصطناعي</li><li>مفاهيم الذكاء الاصطناعي وتطبيقاته المتقدمة</li></ul>
+<h3>البرمجة والبيانات (سطر / طويق)</h3>
+<ul><li>Python 101–103</li><li>SQL 101–103</li><li>Power BI 101–103</li><li>Linux 101</li><li>مقدمات في تحليل البيانات وذكاء الأعمال وTableau</li></ul>
+<h3>الهندسة وإدارة المشاريع (دروب)</h3>
+<ul><li>الرسم الهندسي (نظري)</li><li>مقدمة في إدارة المشاريع (PMP)</li></ul>
+<h3>الدرونز والأمن السيبراني (سطر / طويق)</h3>
+<ul><li>المبادئ والتقنيات الأساسية في الدرونز</li><li>أساسيات الدرونز</li><li>مقدمة في الأمن السيبراني</li></ul>
+<h3>القيادة والتفكير (صندوق تنمية الموارد البشرية)</h3>
+<ul><li>مهارات القيادة</li><li>قيادة فريق العمل لفعالية ناجحة</li><li>التفكير الاستراتيجي</li><li>كيفية صناعة القرار</li></ul>
+<h2 id="contact">التواصل</h2>
 <p><a href="https://linkedin.com/in/nawaf-al-rubiya-2220723b1" target="_blank" rel="noopener">حسابي في LinkedIn</a></p>
 </main>
 <script>
