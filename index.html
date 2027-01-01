@@ -4,80 +4,457 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نواف الربيّع | Nawaf Alrubayyi</title>
-<meta name="description" content="موقع نواف بن فهد الربيّع (Nawaf Alrubayyi)، طالب هندسة في جامعة الملك سعود: المشاريع والشهادات.">
-<meta name="claude:search" content="موقع شخصي رسمي لطالب هندسة يعرض نبذة عنه ومشاريعه الهندسية ومراحلها وشهاداته ورابط التواصل معه.">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&amp;display=swap" rel="stylesheet">
+<meta name="description" content="موقع نواف بن فهد الربيّع (Nawaf Alrubayyi)، طالب هندسة في جامعة الملك سعود: المشاريع الهندسية، المحاكيات، والشهادات.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--fg:#12304f;--mut:#4a5868;--card:#f2f5f8;--acc:#0f6b78;--head:#12304f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1621;--fg:#e6eef5;--mut:#a9b8c8;--card:#172333;--acc:#5cc8d6;--head:#14263b}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e1621;--fg:#e6eef5;--mut:#a9b8c8;--card:#172333;--acc:#5cc8d6;--head:#14263b}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.8}
-header{background:var(--head);color:#fff;text-align:center;padding:48px 20px;border-bottom:6px solid #0f6b78}
-header h1{margin:0;font-size:2rem}
-header p{margin:6px 0}
-main{max-width:720px;margin:auto;padding:8px 18px 32px}
-h2{border-bottom:2px solid var(--fg);padding-bottom:4px;margin-top:36px;font-size:1.3rem}
-article{background:var(--card);border-radius:8px;padding:16px;margin:14px 0;border-right:5px solid var(--acc)}
-article h3{margin:0;font-size:1.1rem}
-article p{margin:6px 0 0;color:var(--mut)}
-.t{font-size:.8rem;color:var(--acc);font-weight:700}
-a{color:var(--acc);font-weight:700}
-ul{color:var(--mut);padding-right:20px}
-header{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1f38,#0f6b78,#12304f,#1b8a8f);background-size:300% 300%;animation:flow 12s ease infinite}
-header::after{content:"";position:absolute;left:-50%;bottom:-170px;width:200%;height:200px;background:#ffffff1f;border-radius:43%;animation:wave 14s linear infinite}
-@keyframes flow{50%{background-position:100% 50%}}
-@keyframes wave{to{transform:rotate(360deg)}}
-.in{animation:in .8s ease both}
-@keyframes in{from{opacity:0;transform:translateY(40px)}}
-@media(prefers-reduced-motion:reduce){header,header::after,.in{animation:none}}
-article img{display:block;width:100%;max-width:320px;margin:12px auto 0;border-radius:6px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:center;gap:20px;padding:10px;background:var(--card)}
-nav a,article p a{text-decoration:none}
-h2{scroll-margin-top:56px}
-h3{font-size:1rem;margin:16px 0 4px}
-main{max-width:860px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.grid article{margin:0}
-article img{height:200px;object-fit:cover;object-position:top}
+:root {
+  --bg: #ffffff;
+  --fg: #12304f;
+  --mut: #4a5868;
+  --card: #f2f5f8;
+  --card-border: #dce4ec;
+  --acc: #0f6b78;
+  --sim-bg: #12304f;
+  --sim-fg: #ffffff;
+  --head: #12304f;
+  --img-bg: #e8eef3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --bg: #0e1621;
+    --fg: #e6eef5;
+    --mut: #a9b8c8;
+    --card: #172333;
+    --card-border: #24354c;
+    --acc: #5cc8d6;
+    --sim-bg: #5cc8d6;
+    --sim-fg: #0e1621;
+    --head: #14263b;
+    --img-bg: #101b29;
+  }
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #0e1621;
+  --fg: #e6eef5;
+  --mut: #a9b8c8;
+  --card: #172333;
+  --card-border: #24354c;
+  --acc: #5cc8d6;
+  --sim-bg: #5cc8d6;
+  --sim-fg: #0e1621;
+  --head: #14263b;
+  --img-bg: #101b29;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px));
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  line-height: 1.8;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+header {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  padding: calc(48px + env(safe-area-inset-top, 0px)) 20px 48px;
+  border-bottom: 6px solid #0f6b78;
+  background: linear-gradient(120deg, #0b1f38, #0f6b78, #12304f, #1b8a8f);
+  background-size: 300% 300%;
+  animation: flow 12s ease infinite;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  left: -50%;
+  bottom: -170px;
+  width: 200%;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 43%;
+  animation: wave 14s linear infinite;
+  pointer-events: none;
+}
+
+header h1, header p { position: relative; z-index: 1; margin: 6px 0; }
+header h1 { margin: 0; font-size: 2rem; }
+
+@keyframes flow { 50% { background-position: 100% 50%; } }
+@keyframes wave { to { transform: rotate(360deg); } }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 10px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--card-border);
+}
+
+nav a { color: var(--acc); font-weight: 700; text-decoration: none; font-size: 0.95rem; }
+nav a:hover { text-decoration: underline; }
+
+.theme-btn {
+  background: transparent;
+  border: 1.5px solid var(--card-border);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+main {
+  max-width: 920px;
+  margin: auto;
+  padding: 8px 18px calc(56px + env(safe-area-inset-bottom, 0px));
+}
+
+h2 {
+  border-bottom: 2px solid var(--fg);
+  padding-bottom: 6px;
+  margin-top: 36px;
+  font-size: 1.35rem;
+  scroll-margin-top: 64px;
+}
+
+a { color: var(--acc); font-weight: 700; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-right: 5px solid var(--acc);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.project-card .tag { font-size: 0.78rem; color: var(--acc); font-weight: 700; margin-bottom: 4px; }
+.project-card h3 { margin: 0; font-size: 1.12rem; }
+.project-card p { margin: 8px 0 12px; color: var(--mut); font-size: 0.94rem; }
+
+.img-wrap {
+  display: block;
+  background: var(--img-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: auto;
+  border: 1px solid var(--card-border);
+}
+
+.img-wrap img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  flex: 1 1 auto;
+}
+
+.btn-pdf { background: transparent; color: var(--acc); border: 1.5px solid var(--acc); }
+.btn-sim { background: var(--sim-bg); color: var(--sim-fg); border: 1.5px solid var(--sim-bg); }
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.cert-box {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.cert-box h3 { margin: 0 0 8px; font-size: 1rem; color: var(--acc); }
+.cert-box ul { margin: 0; padding-right: 18px; color: var(--mut); font-size: 0.92rem; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+.back-top {
+  position: fixed;
+  left: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--fg);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  header, header::after { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>نواف بن فهد الربيّع</h1>
-<p>طالب هندسة في جامعة الملك سعود | مسار الهندسة الكيميائية</p>
-<p dir="ltr">Nawaf Alrubayyi · Engineering Student, King Saud University</p>
+  <h1>نواف بن فهد الربيّع</h1>
+  <p>طالب هندسة في جامعة الملك سعود | مسار الهندسة الكيميائية</p>
+  <p dir="ltr">Nawaf Alrubayyi · Engineering Student, King Saud University</p>
 </header>
-<nav><a href="#about">نبذة</a><a href="#projects">المشاريع</a><a href="#certs">الشهادات</a><a href="#contact">التواصل</a></nav>
+
+<nav>
+  <a href="#about">نبذة</a>
+  <a href="#projects">المشاريع</a>
+  <a href="#certs">الشهادات</a>
+  <a href="#contact">التواصل</a>
+  <button class="theme-btn" id="themeToggle" type="button" aria-label="تبديل المظهر">🌙 داكن</button>
+</nav>
+
 <main>
-<h2 id="about">نبذة</h2>
-<p>مهتم بالابتكار واستخدام التقنية، وبتحويل المشكلات في المجال الدفاعي والهندسي إلى أفكار قابلة للدراسة والتطوير.</p>
-<h2 id="projects">المشاريع</h2>
-<div class="grid">
-<article><span class="t">تصميم مفاهيمي</span><h3>SFE | عين الصقر السعودي</h3><p>منصة مقترحة لاختبار صمود أنظمة الرادار والملاحة ضد التشويش والخداع في بيئة مغلقة. مؤشرات الأداء مستهدفة ولم تُختبر بعد.</p><a href="poster-sfe.jpg" target="_blank" rel="noopener"><img src="poster-sfe.jpg" alt="بوستر SFE" loading="lazy"></a><p><a href="simulator.html" target="_blank" rel="noopener">جرّب محاكي SFE</a></p></article>
-<article><span class="t">عرض تصوري</span><h3>شبكة كشف واعتراض متعددة الطبقات</h3><p>تصور لمنظومة من ثلاث طبقات: متحركة، وأرضية ثابتة، وفضائية.</p><a href="slide-network.jpg" target="_blank" rel="noopener"><img src="slide-network.jpg" alt="شبكة الكشف" loading="lazy"></a></article>
-<article><span class="t">قيد العمل</span><h3>الإخلاء الطبي الجوي (MEDEVAC)</h3><p>دراسة التحديات الهندسية للإخلاء الطبي الجوي باستخدام المحاكاة.</p></article>
-<article><span class="t">مشروع فريق · مقرر GE106</span><h3>كرسي صلاة قابل للطي</h3><p>تصميم مع المجموعة الثانية لكرسي مدمج يُطوى على الجدار ليخدم كبار السن دون إعاقة الصف الخلفي.</p><a href="poster-chair.jpg" target="_blank" rel="noopener"><img src="poster-chair.jpg" alt="كرسي الصلاة" loading="lazy"></a></article>
-<article><span class="t">تصور مقترح</span><h3>قطرة</h3><p>وحدة معالجة وتدوير ماء مغاسل السيارات بتحكم ذكي.</p><a href="poster-qatra.jpg" target="_blank" rel="noopener"><img src="poster-qatra.jpg" alt="بوستر قطرة" loading="lazy"></a></article>
-<article><span class="t">نموذج أول</span><h3>كم نثق؟</h3><p>عرض درجة الثقة بالأهداف الجوية لصاحب القرار، ببيانات محاكاة.</p><a href="poster-trust.jpg" target="_blank" rel="noopener"><img src="poster-trust.jpg" alt="بوستر كم نثق؟" loading="lazy"></a></article>
-</div>
-<h2 id="certs">الشهادات</h2>
-<h3>الذكاء الاصطناعي (سدايا)</h3>
-<ul><li>مبادئ الذكاء الاصطناعي</li><li>مفاهيم الذكاء الاصطناعي وتطبيقاته المتقدمة</li></ul>
-<h3>البرمجة والبيانات (سطر / طويق)</h3>
-<ul><li>Python 101–103</li><li>SQL 101–103</li><li>Power BI 101–103</li><li>Linux 101</li><li>مقدمات في تحليل البيانات وذكاء الأعمال وTableau</li></ul>
-<h3>الهندسة وإدارة المشاريع (دروب)</h3>
-<ul><li>الرسم الهندسي (نظري)</li><li>مقدمة في إدارة المشاريع (PMP)</li></ul>
-<h3>الدرونز والأمن السيبراني (سطر / طويق)</h3>
-<ul><li>المبادئ والتقنيات الأساسية في الدرونز</li><li>أساسيات الدرونز</li><li>مقدمة في الأمن السيبراني</li></ul>
-<h3>القيادة والتفكير (صندوق تنمية الموارد البشرية)</h3>
-<ul><li>مهارات القيادة</li><li>قيادة فريق العمل لفعالية ناجحة</li><li>التفكير الاستراتيجي</li><li>كيفية صناعة القرار</li></ul>
-<h2 id="contact">التواصل</h2>
-<p><a href="https://linkedin.com/in/nawaf-al-rubiya-2220723b1" target="_blank" rel="noopener">حسابي في LinkedIn</a></p>
+  <section id="about" class="reveal">
+    <h2>نبذة</h2>
+    <p>مهتم بالابتكار واستخدام التقنية، وبتحويل المشكلات في المجال الدفاعي والهندسي إلى أفكار قابلة للدراسة والتطوير.</p>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2>المشاريع</h2>
+    <div class="grid">
+
+      <article class="project-card">
+        <span class="tag">تصميم مفاهيمي</span>
+        <h3>SFE | عين الصقر السعودي</h3>
+        <p>منصة مقترحة لاختبار صمود أنظمة الرادار والملاحة ضد التشويش والخداع في بيئة مغلقة. مؤشرات الأداء مستهدفة ولم تُختبر بعد.</p>
+        <a class="img-wrap" href="poster-sfe.pdf" target="_blank" rel="noopener">
+          <img src="poster-sfe.jpg" alt="بوستر مشروع SFE" loading="lazy">
+        </a>
+        <div class="actions">
+          <a class="btn btn-pdf" href="poster-sfe.pdf" target="_blank" rel="noopener">📄 البوستر (PDF)</a>
+          <a class="btn btn-sim" href="simulator.html" target="_blank" rel="noopener">🚀 جرّب المحاكي</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="tag">عرض تصوري</span>
+        <h3>شبكة كشف واعتراض متعددة الطبقات</h3>
+        <p>تصور لمنظومة من ثلاث طبقات: متحركة، وأرضية ثابتة، وفضائية.</p>
+        <a class="img-wrap" href="slide-network.pdf" target="_blank" rel="noopener">
+          <img src="slide-network.jpg" alt="عرض شبكة الكشف والاعتراض" loading="lazy">
+        </a>
+        <div class="actions">
+          <a class="btn btn-pdf" href="slide-network.pdf" target="_blank" rel="noopener">📄 فتح العرض (PDF)</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="tag">قيد العمل</span>
+        <h3>الإخلاء الطبي الجوي (MEDEVAC)</h3>
+        <p>دراسة التحديات الهندسية للإخلاء الطبي الجوي باستخدام المحاكاة.</p>
+        <div class="actions" style="margin-top:auto;">
+          <span class="btn btn-pdf" style="opacity:0.55; cursor:default;">⏳ الملفات قيد التجهيز</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="tag">مشروع فريق · مقرر GE106</span>
+        <h3>كرسي صلاة قابل للطي</h3>
+        <p>تصميم مع المجموعة الثانية لكرسي مدمج يُطوى على الجدار ليخدم كبار السن دون إعاقة الصف الخلفي.</p>
+        <a class="img-wrap" href="poster-chair.pdf" target="_blank" rel="noopener">
+          <img src="poster-chair.jpg" alt="بوستر كرسي الصلاة" loading="lazy">
+        </a>
+        <div class="actions">
+          <a class="btn btn-pdf" href="poster-chair.pdf" target="_blank" rel="noopener">📄 البوستر (PDF)</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="tag">تصور مقترح</span>
+        <h3>قطرة</h3>
+        <p>وحدة معالجة وتدوير ماء مغاسل السيارات بتحكم ذكي.</p>
+        <a class="img-wrap" href="poster-qatra.pdf" target="_blank" rel="noopener">
+          <img src="poster-qatra.jpg" alt="بوستر مشروع قطرة" loading="lazy">
+        </a>
+        <div class="actions">
+          <a class="btn btn-pdf" href="poster-qatra.pdf" target="_blank" rel="noopener">📄 البوستر (PDF)</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="tag">نموذج أول</span>
+        <h3>كم نثق؟</h3>
+        <p>عرض درجة الثقة بالأهداف الجوية لصاحب القرار، ببيانات محاكاة.</p>
+        <a class="img-wrap" href="poster-trust.pdf" target="_blank" rel="noopener">
+          <img src="poster-trust.jpg" alt="بوستر كم نثق؟" loading="lazy">
+        </a>
+        <div class="actions">
+          <a class="btn btn-pdf" href="poster-trust.pdf" target="_blank" rel="noopener">📄 البوستر (PDF)</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="certs" class="reveal">
+    <h2>الشهادات</h2>
+    <div class="certs-grid">
+      <div class="cert-box">
+        <h3>الذكاء الاصطناعي (سدايا)</h3>
+        <ul>
+          <li>مبادئ الذكاء الاصطناعي</li>
+          <li>مفاهيم الذكاء الاصطناعي وتطبيقاته المتقدمة</li>
+        </ul>
+      </div>
+      <div class="cert-box">
+        <h3>البرمجة والبيانات (سطر / طويق)</h3>
+        <ul>
+          <li>Python 101–103</li>
+          <li>SQL 101–103</li>
+          <li>Power BI 101–103</li>
+          <li>Linux 101</li>
+          <li>مقدمات في تحليل البيانات وذكاء الأعمال وTableau</li>
+        </ul>
+      </div>
+      <div class="cert-box">
+        <h3>الهندسة وإدارة المشاريع (دروب)</h3>
+        <ul>
+          <li>الرسم الهندسي (نظري)</li>
+          <li>مقدمة في إدارة المشاريع (PMP)</li>
+        </ul>
+      </div>
+      <div class="cert-box">
+        <h3>الدرونز والأمن السيبراني (سطر / طويق)</h3>
+        <ul>
+          <li>المبادئ والتقنيات الأساسية في الدرونز</li>
+          <li>أساسيات الدرونز</li>
+          <li>مقدمة في الأمن السيبراني</li>
+        </ul>
+      </div>
+      <div class="cert-box">
+        <h3>القيادة والتفكير (صندوق تنمية الموارد البشرية)</h3>
+        <ul>
+          <li>مهارات القيادة</li>
+          <li>قيادة فريق العمل لفعالية ناجحة</li>
+          <li>التفكير الاستراتيجي</li>
+          <li>كيفية صناعة القرار</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>التواصل</h2>
+    <p><a href="https://linkedin.com/in/nawaf-al-rubiya-2220723b1" target="_blank" rel="noopener">حسابي في LinkedIn</a></p>
+  </section>
 </main>
+
+<button class="back-top" id="backTop" type="button" aria-label="العودة للأعلى">↑ للأعلى</button>
+
 <script>
-const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('header h1,header p,main>*').forEach(e=>o.observe(e));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('theme');
+
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️ فاتح';
+  } else {
+    root.setAttribute('data-theme', 'light');
+    themeBtn.textContent = '🌙 داكن';
+  }
+}
+
+if (savedTheme) {
+  applyTheme(savedTheme);
+} else {
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  themeBtn.textContent = prefersDark ? '☀️ فاتح' : '🌙 داكن';
+}
+
+themeBtn.addEventListener('click', () => {
+  const isDark = root.getAttribute('data-theme') === 'dark' ||
+    (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const next = isDark ? 'light' : 'dark';
+  applyTheme(next);
+  localStorage.setItem('theme', next);
+});
+
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 280);
+}, { passive: true });
+
+backTop.addEventListener('click', () => {
+  if (document.referrer && new URL(document.referrer).origin !== location.origin) {
+    history.back();
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
 </script>
 </body>
 </html>
