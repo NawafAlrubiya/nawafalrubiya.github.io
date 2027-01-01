@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>محاكاة نظام الإخلاء الطبي الجوي المتكامل</title>
+<meta name="claude:search" content="محاكاة تفاعلية تقارن بين مروحية إخلاء طبي وحدها ونظام متكامل من مروحية ودرونات. المستخدم يغيّر المسافة والحرارة والرياح والمطر والعواصف الرملية ومستوى التهديد، فيظهر قرار النظام (سريع أو كامل أو إلغاء) وزمن وصول أول إسعاف وحرارة الدم مع PCM. مشروع هندسي طلابي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mut:#667085;--ac:#0f766e;--bad:#c0392b;--ok:#1e8e4e;--warn:#b7791f;--ln:#e3e7ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--card:#18202a;--tx:#e8edf2;--mut:#9aa7b4;--ac:#2dd4bf;--bad:#ff6b5b;--ok:#4ade80;--warn:#f6c453;--ln:#2a3542}}
+:root[data-theme="dark"]{--bg:#10151b;--card:#18202a;--tx:#e8edf2;--mut:#9aa7b4;--ac:#2dd4bf;--bad:#ff6b5b;--ok:#4ade80;--warn:#f6c453;--ln:#2a3542}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0}h2{font-size:15px;margin:0 0 8px}
+.s,.n{color:var(--mut);font-size:13px;margin:0 0 12px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:15px;margin-top:4px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.g .c{margin:0;text-align:center}
+.k b{display:block;font-size:24px}.k span{font-size:12px;color:var(--mut)}
+.ban{font-weight:700;font-size:16px;border-width:2px}
+.ban.ok{border-color:var(--ok);color:var(--ok)}.ban.warn{border-color:var(--warn);color:var(--warn)}.ban.bad{border-color:var(--bad);color:var(--bad)}
+.bar{margin:8px 0}.bar div.t{height:22px;border-radius:6px;background:var(--ac);min-width:4px}
+.bar.h div.t{background:var(--mut)}.bar small{font-size:12px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px solid var(--ln);padding:6px 0}
+.row:last-child{border:none}
+svg{width:100%;height:auto;display:block}
+.btn{width:100%;padding:10px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:15px;margin-top:8px}
+.good{color:var(--ok)}.no{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<h1>محاكاة نظام الإخلاء الطبي المتكامل</h1>
+<p class="s">قارن المروحية وحدها بالنظام المتكامل (مروحية + درونات + PCM) تحت ظروف مختلفة.</p>
+
+<div class="c"><h2>كيف تقرأ المحاكاة؟</h2><p class="n" style="margin:0">1) غيّر الظروف بالأسفل. 2) شاهد المشهد وقرار النظام. 3) قارن الزمن بين النظام والمروحية وحدها. 4) تأكد أن الدم بقي آمناً.</p></div>
+<div class="c">
+<label><span>طراز المروحية</span></label>
+<select id="m"><option value="259">UH-60 بلاك هوك (≈259 كم/س)</option><option value="246">إيرباص H145 (≈246 كم/س)</option><option value="305">AW139 (≈305 كم/س)</option></select>
+<label><span>ملف الدرون</span></label>
+<select id="dm"><option value="a">رباعي المراوح VTOL (مرجع Zipline P2): 113 كم/س، 3.6 كجم، تحمل 41 د</option><option value="b">ثابت الجناح بعيد المدى (مرجع Zipline P1): 97 كم/س، 1.8 كجم، تحمل 120 د</option><option value="c">رباعي المراوح تجاري (مرجع Matternet M2): 58 كم/س، 2 كجم، تحمل ≈20 د، رياح حتى 29 كم/س</option></select>
+<label><span>وحدات الدم في درون المؤن</span><b id="vu"></b></label><input id="u" type="range" min="0" max="4" step="1" value="2">
+<label><span>وزن الحاوية مع PCM</span><b id="vc"></b></label><input id="cw" type="range" min="0.5" max="3" step="0.1" value="1.2">
+<label><span>المسافة إلى المصاب</span><b id="vd"></b></label><input id="d" type="range" min="2" max="40" value="15">
+<label><span>حرارة الجو</span><b id="vt"></b></label><input id="t" type="range" min="15" max="55" value="45">
+<label><span>سرعة الرياح</span><b id="vw"></b></label><input id="w" type="range" min="0" max="70" value="20">
+<label><span>المطر</span></label>
+<select id="r"><option value="0">لا يوجد</option><option value="1">خفيف</option><option value="2">غزير</option></select>
+<label><span>مستوى التهديد</span></label>
+<select id="h"><option value="1">منخفض</option><option value="2">متوسط</option><option value="3">مرتفع (تحت الاستهداف)</option></select>
+<div class="chk"><input id="s" type="checkbox"><label for="s" style="margin:0">عاصفة رملية</label></div>
+<div class="chk"><input id="p" type="checkbox" checked><label for="p" style="margin:0">حاوية الدم بمواد PCM</label></div>
+</div>
+
+<div class="c"><h2>المشهد</h2>
+<svg id="sc" viewBox="0 0 360 190" role="img" aria-label="مروحية تطلق ثلاث درونات نحو مصاب تحت الركام">
+<rect id="sand" width="360" height="190" fill="#c89b3c" opacity="0"/>
+<line x1="0" y1="170" x2="360" y2="170" stroke-width="2" style="stroke:var(--mut)"/>
+<rect x="14" y="164" width="34" height="6" rx="2" style="fill:var(--ln)"/>
+<polygon points="275,170 295,152 325,158 345,170" opacity=".6" style="fill:var(--mut)"/>
+<circle id="cas" cx="310" cy="156" r="5" style="fill:var(--bad)"/>
+<g id="thg" opacity="0"><circle cx="346" cy="158" r="9" style="fill:var(--bad)"/><text x="346" y="162" text-anchor="middle" font-size="12" fill="#fff">!</text></g>
+<g id="hel"><path d="M196 62 L290 76 L290 88 L200 98 Z" style="fill:var(--ac)"/><ellipse cx="150" cy="82" rx="68" ry="32" style="fill:var(--ac)"/><path d="M96 70 Q112 52 140 54 L140 80 L96 82 Z" opacity=".8" style="fill:var(--bg)"/><rect x="145" y="38" width="10" height="18" style="fill:var(--tx)"/><rect x="40" y="32" width="220" height="8" rx="4" style="fill:var(--tx)"/><circle cx="290" cy="82" r="14" fill="none" stroke-width="4" style="stroke:var(--tx)"/><path d="M96 124 H206 M118 112 V124 M184 112 V124" stroke-width="6" stroke-linecap="round" fill="none" style="stroke:var(--tx)"/></g>
+<g id="smk" opacity="0" style="fill:var(--mut)"><circle cx="252" cy="140" r="14"/><circle cx="272" cy="134" r="18"/><circle cx="262" cy="150" r="16"/><circle cx="286" cy="146" r="12"/></g><circle id="bcn" cx="268" cy="166" r="3.5" opacity="0" style="fill:var(--warn)"/>
+<g id="dr0"><path d="M62 40 L22 28 M98 40 L138 28" stroke-width="5" fill="none" style="stroke:var(--tx)"/><ellipse cx="22" cy="26" rx="24" ry="5" style="fill:var(--tx)"/><ellipse cx="138" cy="26" rx="24" ry="5" style="fill:var(--tx)"/><rect x="56" y="34" width="48" height="20" rx="10" style="fill:var(--ac)"/></g><g id="dr1"><path d="M62 40 L22 28 M98 40 L138 28" stroke-width="5" fill="none" style="stroke:var(--tx)"/><ellipse cx="22" cy="26" rx="24" ry="5" style="fill:var(--tx)"/><ellipse cx="138" cy="26" rx="24" ry="5" style="fill:var(--tx)"/><rect x="56" y="34" width="48" height="20" rx="10" style="fill:var(--ac)"/></g><g id="dr2"><path d="M62 40 L22 28 M98 40 L138 28" stroke-width="5" fill="none" style="stroke:var(--tx)"/><ellipse cx="22" cy="26" rx="24" ry="5" style="fill:var(--tx)"/><ellipse cx="138" cy="26" rx="24" ry="5" style="fill:var(--tx)"/><rect x="56" y="34" width="48" height="20" rx="10" style="fill:var(--ac)"/><rect x="66" y="58" width="28" height="18" rx="3" fill="#f0997b"/></g>
+<g id="dr3"><path d="M62 40 L22 28 M98 40 L138 28" stroke-width="5" fill="none" style="stroke:var(--tx)"/><ellipse cx="22" cy="26" rx="24" ry="5" style="fill:var(--tx)"/><ellipse cx="138" cy="26" rx="24" ry="5" style="fill:var(--tx)"/><rect x="56" y="34" width="48" height="20" rx="10" style="fill:var(--warn)"/></g>
+<g id="rain" opacity="0" stroke-width="1" style="stroke:var(--ac)"></g>
+<text id="cap" x="180" y="22" text-anchor="middle" font-size="12" style="fill:var(--tx)"></text>
+<text id="wd" x="8" y="40" font-size="10" style="fill:var(--mut)"></text>
+</svg>
+<button class="btn" id="pl">إعادة تشغيل المشهد</button></div>
+
+<div class="c"><h2>درون التأمين: ماذا يفعل عند الخطر؟</h2>
+<div class="row"><span>1</span><span>يكشف مصدر الخطر ويبلّغ الفريق الأرضي والمروحية</span></div>
+<div class="row"><span>2</span><span>يحجب الرؤية بدخان تمويه ويحدد مسار اقتراب أقل انكشافاً</span></div>
+<div class="row"><span>3</span><span>يعلّم منطقة الهبوط بإشارة ويؤكد سلامتها</span></div>
+<div class="row"><span>4</span><span>يبقى حلقة اتصال، ولا تهبط المروحية إلا بعد تأكيده</span></div>
+<p class="n" style="margin:6px 0 0">دوره حماية وتمهيد فقط. يظهر في المشهد (برتقالي) عند تهديد متوسط أو مرتفع.</p></div>
+
+<div id="dec" class="c ban"></div>
+
+<div class="g">
+<div class="c k"><span>أول إسعاف (النظام المتكامل)</span><b id="k1"></b></div>
+<div class="c k"><span>أول إسعاف (مروحية فقط)</span><b id="k2"></b></div>
+<div class="c k"><span>الوقت الموفّر</span><b id="k3"></b></div>
+<div class="c k"><span>بقاء المروحية على الأرض</span><b id="k4"></b></div>
+</div>
+
+<div class="c"><h2>الزمن حتى أول إسعاف</h2>
+<div class="bar"><small>النظام المتكامل</small><div class="t" id="b1"></div></div>
+<div class="bar h"><small>مروحية فقط</small><div class="t" id="b2"></div></div></div>
+
+<div class="c"><h2>حالة الدرونات</h2>
+<div class="row"><span>السرعة الفعلية</span><b id="ds"></b></div>
+<div class="row"><span>التحمل المتاح / المطلوب</span><b id="de"></b></div>
+<div class="row"><span>حمولة درون المؤن / الحد</span><b id="pw"></b></div>
+<div class="row"><span>الحالة</span><b id="dk"></b></div>
+<div class="row"><span>حالة المروحية</span><b id="hk"></b></div></div>
+
+<div class="c"><h2>كيف يعمل الـPCM بشكل مبسّط؟</h2>
+<p class="n" style="margin:0 0 8px">الـPCM مادة (مثل شمع خاص) تتحول من صلبة إلى سائلة عند حرارة محددة، قريبة من 4 °م هنا. أثناء الذوبان تمتص حرارة الجو الداخلة دون أن ترتفع حرارتها، فيبقى الدم بارداً. حين تذوب كلها، ترتفع الحرارة من جديد.</p>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut)"><span>صلبة (باردة)</span><span>تذوب (تمتص الحرارة)</span><span>سائلة (انتهت)</span></div>
+<div style="height:14px;border-radius:7px;background:var(--ln);overflow:hidden"><div id="pu" style="height:100%;width:0;background:#f0997b"></div></div>
+<div id="pt" style="font-size:14px;margin-top:6px;font-weight:700"></div></div>
+
+<div class="c"><h2>حرارة الدم أثناء المهمة</h2>
+<svg viewBox="0 0 320 170" role="img" aria-label="حرارة حقيبة الدم مع الزمن">
+<rect x="30" y="10" width="280" height="130" fill="none" style="stroke:var(--ln)"/>
+<rect id="sf" x="30" y="0" width="280" height="0" opacity=".15" style="fill:var(--ok)"/>
+<line id="ml" y1="10" y2="140" stroke-dasharray="4 3" style="stroke:var(--mut)"/>
+<path id="pp" fill="none" stroke-width="2.5" style="stroke:var(--ac)"/>
+<g id="ax" font-size="9" style="fill:var(--mut)"></g></svg>
+<div id="bm" style="font-weight:700;font-size:14px"></div></div>
+
+<div class="c"><h2>ما المرجعي وما التقديري؟</h2>
+<div class="row"><span>مرجعي</span><span>سرعة الدرون وحمولته وتحمله حسب الملف المختار (مستوحى من مواصفات Zipline وMatternet المعلنة، وليس تصميمنا)</span></div>
+<div class="row"><span>تقديري</span><span>سعة الـPCM، وبقاء المروحية على الأرض (3 د مع الدرونات و9 د بدونها)، ومسافات الاقتراب (3/6/10 كم)، وتأثير الرياح والحرارة، وحد الرياح (29 كم/س معلن لـ Matternet M2، و45 افتراضي للبقية)، ووزن وحدة الدم (0.5 كجم)</span></div>
+<div class="row"><span>العودة</span><span>التحمل المطلوب يشمل الذهاب والعودة، لكن المشهد لا يعرض عودة الدرونات</span></div></div>
+<p class="n">نموذج تعليمي مبسّط بافتراضات تقريبية (سرعات المروحيات إبحار تقريبية يلزم التحقق منها من مواصفات الشركة المصنعة، وحد رياح الدرون يتبع الملف المختار). الأرقام للمقارنة وليست أداة عملياتية.</p>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function run(){
+var d=+$('d').value,T=+$('t').value,W=+$('w').value,rain=+$('r').value,thr=+$('h').value,sand=$('s').checked,pcm=$('p').checked;
+$('vd').textContent=d+' كم';$('vt').textContent=T+' °م';$('vw').textContent=W+' كم/س';
+var heliOK=W<=60&&!(sand&&W>45);
+var hs=(+$('m').value)*(sand?.8:1)*(W>40?.9:1);
+var DM={a:{v:113,p:3.6,e:41,w:45},b:{v:97,p:1.8,e:120,w:45},c:{v:58,p:2,e:20,w:29}},D=DM[$('dm').value];var ds=D.v-.35*W;ds*=rain==1?.9:rain==2?.75:1;ds*=sand?.7:1;ds=Math.max(ds,10);
+var stand=Math.min([3,6,10][thr-1],d);
+var launch=heliOK?stand:d;
+var end=D.e*(1-.012*Math.max(0,T-35))*(1-.004*W)*(rain==2?.9:1);end=Math.max(end,5);
+var need=2*launch/ds*60+5;
+var wxOK=W<=D.w&&!(sand&&W>D.w-10);
+var rangeOK=need<=end;
+var droneOK=wxOK&&rangeOK;
+var tHeliFlight=d/hs*60;
+var tHeli=heliOK?tHeliFlight+3:null;
+var tDrone=heliOK?(d-stand)/hs*60+launch/ds*60:d/ds*60;
+var tSys=droneOK?tDrone:tHeli;
+var ground=heliOK?(droneOK?3:9):0;
+var mission=heliOK?tHeliFlight*2+ground+4:2*d/ds*60;
+// decision
+var txt,cls;
+if(!heliOK&&!droneOK){txt='إلغاء أو انتظار: الظروف تتجاوز حدود المروحية والدرونات';cls='bad'}
+else if(!heliOK){txt='درونات المؤن فقط حتى تتحسن الظروف، والمروحية لا تقلع';cls='warn'}
+else if(!droneOK){txt='مروحية فقط: الدرونات خارج حدودها ('+(wxOK?'المدى لا يكفي':'الطقس')+')';cls='warn'}
+else if(thr==3){txt='وضع سريع: درون المؤن والدعم أولاً، والمروحية تقترب بعد تأمين المسار';cls='warn'}
+else{txt='وضع كامل: استكشاف ثم دعم ثم المروحية';cls='ok'}
+var pay=(+$('u').value)*.5+(+$('cw').value)+.3,payOK=pay<=D.p;
+$('vu').textContent=$('u').value+' وحدة';$('vc').textContent=(+$('cw').value).toFixed(1)+' كجم';
+$('pw').textContent=f1(pay)+' / '+f1(D.p)+' كجم';$('pw').className=payOK?'good':'no';
+$('dec').className='c ban '+(payOK?cls:(cls=='bad'?'bad':'warn'));$('dec').textContent='قرار النظام: '+txt+(payOK?'':'. تنبيه: حمولة درون المؤن تتجاوز حده، فتُنقل الإمدادات بالمروحية');
+var f=function(x){return x.toFixed(1)+' د'};
+$('k1').textContent=tSys==null?'غير متاح':f(tSys);
+$('k2').textContent=tHeli==null?'غير متاح':f(tHeli);
+$('k3').textContent=(tSys!=null&&tHeli!=null)?f(Math.max(0,tHeli-tSys)):'-';
+$('k4').textContent=heliOK?ground+' د':'-';
+var mx=Math.max(tSys||0,tHeli||0,1);
+$('b1').style.width=tSys==null?'4px':(tSys/mx*100)+'%';
+$('b2').style.width=tHeli==null?'4px':(tHeli/mx*100)+'%';
+$('ds').textContent=f1(ds)+' كم/س';
+$('de').textContent=f1(end)+' / '+f1(need)+' د';
+var dk=droneOK?'صالحة':(!wxOK?'الطقس يمنعها':'المدى لا يكفي');
+$('dk').textContent=dk;$('dk').className=droneOK?'good':'no';
+$('hk').textContent=heliOK?'صالحة':'لا تقلع';$('hk').className=heliOK?'good':'no';
+// blood
+var q0=(T-4)/4,th=pcm?(q0>0?30/q0:99):0;
+var hold=th+(T<=6?99:-4*Math.log((T-6)/(T-4)));
+var tf=function(h){if(h<=th||T<=4)return 4;return T-(T-4)*Math.exp(-(h-th)/4)};
+var mh=mission/60,tmax=Math.max(mh*1.4,1),hi=Math.max(T,10)+2,pts=[];
+function X(h){return 30+280*h/tmax}function Y(v){return 140-130*v/hi}
+for(var i=0;i<=60;i++){var h=tmax*i/60;pts.push((i?'L':'M')+X(h).toFixed(1)+' '+Y(tf(h)).toFixed(1))}
+$('pp').setAttribute('d',pts.join(''));
+$('sf').setAttribute('y',Y(6));$('sf').setAttribute('height',Y(1)-Y(6));
+$('ml').setAttribute('x1',X(mh));$('ml').setAttribute('x2',X(mh));
+var ax='';for(var v=0;v<=hi;v+=10)ax+='<text x="10" y="'+(Y(v)+3)+'">'+v+'</text>';
+for(var j=0;j<=4;j++){var hh=tmax*j/4;ax+='<text x="'+X(hh)+'" y="154">'+f1(hh*60)+'</text>'}
+ax+='<text x="270" y="166">الزمن (دقيقة)</text>';
+$('ax').innerHTML=ax;
+var okB=hold*60>=mission;
+$('bm').className=okB?'good':'no';
+SC={mode:(!heliOK&&!droneOK)?'none':(!heliOK?'drone':(!droneOK?'heli':'both')),xs:Math.max(40,310-(stand/d)*280),thr:thr};
+var used=pcm&&q0>0?Math.min(1,q0*mh/30):0;$('pu').style.width=(used*100)+'%';$('pt').textContent=pcm?('استُهلك '+Math.round(used*100)+'٪ من قدرة الـPCM في هذه المهمة'+(used>=1?': ذابت كلها وبدأت الحرارة بالارتفاع':'')):'الـPCM مطفأ: الحقيبة معزولة فقط، فترتفع الحرارة مباشرة';
+$('rain').setAttribute('opacity',[0,.4,.8][rain]);$('sand').setAttribute('opacity',sand?.25:0);$('thg').setAttribute('opacity',[0,.4,1][thr-1]);$('wd').textContent='رياح '+W+' كم/س';
+cancelAnimationFrame(raf);draw(1);
+$('bm').textContent=(okB?'الدم آمن طوال المهمة. ':'الدم يتجاوز 6 °م قبل نهاية المهمة. ')+'مدة المهمة '+f1(mission)+' د، والبقاء الآمن '+(hold>10?'أكثر من 10 ساعات':f1(hold*60)+' د');
+}
+var SC={mode:'both',xs:150};
+function cl(x){return Math.max(0,Math.min(1,x))}
+function lp(a,b,t){return a+(b-a)*t}
+function es(t){return t*t*(3-2*t)}
+function put(id,x,y,k,cx,cy,o){var e=$(id);e.setAttribute('transform','translate('+x+','+y+') scale('+k+') translate('+(-cx)+','+(-cy)+')');e.setAttribute('opacity',o==null?1:o)}
+function draw(p){
+var sec=SC.thr>=2&&(SC.mode=='both'),sp=[30,150],sm=0,bc=0,m=SC.mode,xs=SC.xs,hp=[30,150],c=function(i){return [292+i*14,150]},dp=[],tr=false,cap='',ho=1,dO=1,bob=Math.sin(p*40)*2;
+if(m=='none'){cap='إلغاء: الظروف تتجاوز الحدود';ho=.4;dO=.3;for(var i=0;i<3;i++)dp.push([30+i*8,146])}
+else if(m=='both'){
+ if(p<.35){var a=es(p/.35);hp=[lp(30,xs,a),lp(150,60,cl(p/.08))];cap='المروحية تقترب من المنطقة'}
+ else if(p<.65){hp=[xs,60];cap=SC.thr>=2?'درون التأمين يحجب الرؤية ويعلّم مهبطاً آمناً':'الدرونات تصل للمصاب وتقدم الإسعاف'}
+ else{var q=es((p-.65)/.35);hp=[lp(xs,268,q),lp(60,138,q)];cap='المروحية تهبط لنقل المصاب'}
+ for(var i=0;i<3;i++){if(p<.35)dp.push([hp[0]+(i-1)*8,hp[1]+10]);else if(p<.65){var b=es((p-.35)/.3);dp.push([lp(xs+(i-1)*8,c(i)[0],b),lp(70,c(i)[1]-10,b)])}else dp.push([c(i)[0],c(i)[1]-10+bob])}
+ if(sec){if(p<.35)sp=[hp[0]+14,hp[1]+10];else if(p<.65){var b2=es((p-.35)/.3);sp=[lp(xs+14,262,b2),lp(70,118,b2)];sm=cl((p-.45)/.15)*(SC.thr==3?.85:.5);bc=p>.6?1:.5}else{sp=[262,118+bob];sm=SC.thr==3?.85:.5;bc=1}}
+ tr=p>=.65}
+else if(m=='heli'){var a=es(cl(p/.8));hp=[lp(30,268,a),a<.75?lp(150,60,cl(p/.06)):lp(60,138,(a-.75)/.25)];cap=p<.8?'المروحية تقترب وحدها':'المروحية تهبط وتبدأ الإسعاف';dO=.3;for(var i=0;i<3;i++)dp.push([hp[0]+(i-1)*8,hp[1]+10]);tr=p>=.85}
+else{ho=.4;cap='الدرونات وحدها تصل للمصاب';var b=es(cl(p/.7));for(var i=0;i<3;i++)dp.push([lp(30+i*8,c(i)[0],b),lp(146,c(i)[1]-10,b)+(p>=.7?bob:0)]);tr=p>=.7}
+put('hel',hp[0],hp[1],.16,150,82,ho);put('dr3',sp[0],sp[1],.2,80,46,sec?1:0);$('smk').setAttribute('opacity',sm);$('bcn').setAttribute('opacity',bc);$('bcn').style.fill=bc==1?'var(--ok)':'var(--warn)';
+for(var i=0;i<3;i++)put('dr'+i,dp[i][0],dp[i][1],.2,80,46,dO);
+$('cas').style.fill=tr?'var(--ok)':'var(--bad)';
+$('cap').textContent=cap}
+var raf;
+function play(){cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1);return}var t0=performance.now();(function f(n){var p=Math.min(1,(n-t0)/7000);draw(p);if(p<1)raf=requestAnimationFrame(f)})(t0)}
+(function(){var g='';for(var i=0;i<16;i++){var x=i*24+6;g+='<line x1="'+x+'" y1="30" x2="'+(x-6)+'" y2="52"/><line x1="'+(x+12)+'" y1="90" x2="'+(x+6)+'" y2="112"/>'}$('rain').innerHTML=g})();
+function f1(x){return x.toFixed(1)}
+['d','t','w','r','h','s','p','m','dm','u','cw'].forEach(function(i){$(i).oninput=$(i).onchange=run});$('pl').onclick=play;
+run();
+</script>
+</body>
+</html>
